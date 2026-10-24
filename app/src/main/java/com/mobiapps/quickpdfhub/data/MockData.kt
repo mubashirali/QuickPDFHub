@@ -10,5 +10,7 @@ data class RecentFile(
     companion object {
         const val OP_PDF_TO_JPG = "PDF → JPG"
         const val OP_JPG_TO_PDF = "JPG → PDF"
+        const val OP_SCAN_PDF = "Scan → PDF"
+        const val OP_SCAN_IMAGE = "Scan → JPG"
     }
 }

@@ -1,5 +1,11 @@
 package com.mobiapps.quickpdfhub.ui.screens
 
+import android.app.Activity
+import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -28,7 +34,14 @@ import androidx.compose.ui.unit.dp
 import com.mobiapps.quickpdfhub.R
 import com.mobiapps.quickpdfhub.data.PdfWorkSession
 import com.mobiapps.quickpdfhub.data.RecentFile
+import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
+import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
+import com.mobiapps.quickpdfhub.domain.ScanDocument
+import com.mobiapps.quickpdfhub.domain.WorkResult
 import com.mobiapps.quickpdfhub.domain.openRecentFile
+import com.mobiapps.quickpdfhub.domain.formatBytes
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import com.mobiapps.quickpdfhub.navigation.ToolType
 import com.mobiapps.quickpdfhub.ui.components.QuickPdfTopBar
 import com.mobiapps.quickpdfhub.ui.components.RecentFileCard
@@ -37,11 +50,17 @@ import com.mobiapps.quickpdfhub.ui.theme.BannerTextLight
 import com.mobiapps.quickpdfhub.ui.theme.BrandTeal
 
 private data class ToolCard(
-    val tool: ToolType,
     val icon: ImageVector,
+    @StringRes val labelRes: Int,
+    @StringRes val subtitleRes: Int,
+    val tool: ToolType?, // null = Scan, which has no file-selection flow
 )
 
+private fun ToolCard(tool: ToolType, icon: ImageVector) =
+    ToolCard(icon, tool.labelRes, tool.subtitleRes, tool)
+
 private val primaryTools = listOf(
+    ToolCard(Icons.Outlined.DocumentScanner, R.string.tool_scan_label, R.string.tool_scan_subtitle, null),
     ToolCard(ToolType.MERGE, Icons.AutoMirrored.Outlined.MergeType),
     ToolCard(ToolType.SPLIT, Icons.AutoMirrored.Outlined.CallSplit),
     ToolCard(ToolType.COMPRESS, Icons.Outlined.Compress),
@@ -63,8 +82,57 @@ fun HomeScreen(
     onViewAllRecentClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onSearchClick: () -> Unit = {},
+    onScanFinished: () -> Unit = {},
+    onScanError: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
+    val activity = LocalActivity.current
+    val scope = rememberCoroutineScope()
+    var showScanDialog by remember { mutableStateOf(false) }
+    var scanAsPdf by remember { mutableStateOf(true) }
+
+    val scanLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
+        if (res.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult // user cancelled
+        val scan = GmsDocumentScanningResult.fromActivityResultIntent(res.data)
+            ?: return@rememberLauncherForActivityResult onScanError(context.getString(R.string.scan_failed))
+        scope.launch {
+            when (val r = ScanDocument.save(context, scan, scanAsPdf)) {
+                is WorkResult.Success -> {
+                    PdfWorkSession.lastResult = r
+                    recordScan(context, r, scanAsPdf)
+                    onScanFinished()
+                }
+                is WorkResult.Error -> onScanError(r.message)
+            }
+        }
+    }
+
+    fun launchScan(asPdf: Boolean) {
+        showScanDialog = false
+        scanAsPdf = asPdf
+        val host = activity ?: return onScanError(context.getString(R.string.scan_failed))
+        GmsDocumentScanning.getClient(ScanDocument.options(asPdf))
+            .getStartScanIntent(host)
+            .addOnSuccessListener { scanLauncher.launch(IntentSenderRequest.Builder(it).build()) }
+            .addOnFailureListener { onScanError(it.message ?: context.getString(R.string.scan_failed)) }
+    }
+
+    if (showScanDialog) {
+        AlertDialog(
+            onDismissRequest = { showScanDialog = false },
+            title = { Text(stringResource(R.string.scan_dialog_title)) },
+            text = { Text(stringResource(R.string.scan_dialog_message)) },
+            confirmButton = {
+                Row {
+                    TextButton(onClick = { launchScan(true) }) { Text(stringResource(R.string.scan_format_pdf)) }
+                    TextButton(onClick = { launchScan(false) }) { Text(stringResource(R.string.scan_format_images)) }
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showScanDialog = false }) { Text(stringResource(R.string.scan_cancel)) }
+            },
+        )
+    }
     var moreToolsExpanded by remember { mutableStateOf(true) }
     val recentFiles = PdfWorkSession.recentEntries.take(4)
 
@@ -111,7 +179,7 @@ fun HomeScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .fillMaxHeight(),
-                                onClick = { onToolClick(toolCard.tool) },
+                                onClick = { toolCard.tool?.let(onToolClick) ?: run { showScanDialog = true } },
                             )
                         }
                         // Fill empty slot in last row if odd number
@@ -153,8 +221,8 @@ fun HomeScreen(
                         ) {
                             moreTools.forEach { toolCard ->
                                 MoreToolChip(
-                                    label = stringResource(toolCard.tool.labelRes).replace(" → ", "→").replace(" ", "\n"),
-                                    onClick = { onToolClick(toolCard.tool) },
+                                    label = stringResource(toolCard.labelRes).replace(" → ", "→").replace(" ", "\n"),
+                                    onClick = { toolCard.tool?.let(onToolClick) },
                                     modifier = Modifier
                                         .weight(1f)
                                         .fillMaxHeight(),
@@ -198,7 +266,7 @@ fun HomeScreen(
                     recentFiles.forEach { file ->
                         RecentFileCard(
                             file = file,
-                            onClick = { openRecentFile(context, file.outputUri, file.name, isImage = file.operation == RecentFile.OP_PDF_TO_JPG) },
+                            onClick = { openRecentFile(context, file.outputUri, file.name, isImage = file.operation == RecentFile.OP_PDF_TO_JPG || file.operation == RecentFile.OP_SCAN_IMAGE) },
                         )
                     }
                 }
@@ -257,12 +325,12 @@ private fun HomeToolCard(
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                text = stringResource(toolCard.tool.labelRes),
+                text = stringResource(toolCard.labelRes),
                 style = MaterialTheme.typography.titleSmall,
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = stringResource(toolCard.tool.subtitleRes),
+                text = stringResource(toolCard.subtitleRes),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -326,4 +394,17 @@ private fun EmptyRecentFiles() {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+}
+
+private suspend fun recordScan(context: android.content.Context, r: WorkResult.Success, asPdf: Boolean) {
+    val now = System.currentTimeMillis()
+    val entry = RecentFile(
+        name = if (r.pageCount > 0) "${r.pageCount} images" else r.outputFileName,
+        operation = if (asPdf) RecentFile.OP_SCAN_PDF else RecentFile.OP_SCAN_IMAGE,
+        size = r.sizeAfterBytes.formatBytes(),
+        date = PdfWorkSession.formatTimestamp(now),
+        outputUri = r.outputUri.toString(),
+    )
+    PdfWorkSession.addRecent(entry)
+    try { PdfWorkSession.addRecentToRoom(context, entry, now) } catch (e: CancellationException) { throw e } catch (e: Exception) { /* ignore */ }
 }

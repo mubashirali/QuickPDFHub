@@ -162,4 +162,14 @@
     <!-- Result Screen Icons -->
     <string name="result_icon_share">مشاركة</string>
     <string name="result_icon_save">حفظ</string>
+
+    <!-- Scan -->
+    <string name="tool_scan_label">مسح</string>
+    <string name="tool_scan_subtitle">التقط المستندات بالكاميرا</string>
+    <string name="scan_dialog_title">مسح مستند</string>
+    <string name="scan_dialog_message">احفظ المسح كـ:</string>
+    <string name="scan_format_pdf">PDF</string>
+    <string name="scan_format_images">صور</string>
+    <string name="scan_cancel">إلغاء</string>
+    <string name="scan_failed">فشل المسح. حاول مرة أخرى.</string>
 </resources>

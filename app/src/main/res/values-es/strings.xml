@@ -162,4 +162,14 @@
     <!-- Result Screen Icons -->
     <string name="result_icon_share">Compartir</string>
     <string name="result_icon_save">Guardar</string>
+
+    <!-- Scan -->
+    <string name="tool_scan_label">Escanear</string>
+    <string name="tool_scan_subtitle">Captura documentos con la cámara</string>
+    <string name="scan_dialog_title">Escanear documento</string>
+    <string name="scan_dialog_message">Guardar el escaneo como:</string>
+    <string name="scan_format_pdf">PDF</string>
+    <string name="scan_format_images">Imágenes</string>
+    <string name="scan_cancel">Cancelar</string>
+    <string name="scan_failed">Error al escanear. Inténtalo de nuevo.</string>
 </resources>

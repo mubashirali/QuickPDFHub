@@ -41,6 +41,11 @@ fun AppNavGraph(navController: NavHostController, modifier: Modifier = Modifier)
                 onSearchClick = {
                     navController.navigate(Route.recentFiles(searchActive = true))
                 },
+                onScanFinished = { navController.navigate(Route.result("scan")) },
+                onScanError = { message ->
+                    PdfWorkSession.lastErrorMessage = message
+                    navController.navigate(Route.ERROR)
+                },
             )
         }
 

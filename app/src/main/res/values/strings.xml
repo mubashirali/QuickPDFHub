@@ -161,4 +161,14 @@
     <!-- Result Screen Icons -->
     <string name="result_icon_share">Share</string>
     <string name="result_icon_save">Save</string>
+
+    <!-- Scan -->
+    <string name="tool_scan_label">Scan</string>
+    <string name="tool_scan_subtitle">Capture documents with the camera</string>
+    <string name="scan_dialog_title">Scan document</string>
+    <string name="scan_dialog_message">Save the scan as:</string>
+    <string name="scan_format_pdf">PDF</string>
+    <string name="scan_format_images">Images</string>
+    <string name="scan_cancel">Cancel</string>
+    <string name="scan_failed">Scan failed. Please try again.</string>
 </resources>

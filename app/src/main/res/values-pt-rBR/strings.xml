@@ -162,4 +162,14 @@
     <!-- Result Screen Icons -->
     <string name="result_icon_share">Compartilhar</string>
     <string name="result_icon_save">Salvar</string>
+
+    <!-- Scan -->
+    <string name="tool_scan_label">Digitalizar</string>
+    <string name="tool_scan_subtitle">Capture documentos com a câmera</string>
+    <string name="scan_dialog_title">Digitalizar documento</string>
+    <string name="scan_dialog_message">Salvar a digitalização como:</string>
+    <string name="scan_format_pdf">PDF</string>
+    <string name="scan_format_images">Imagens</string>
+    <string name="scan_cancel">Cancelar</string>
+    <string name="scan_failed">Falha ao digitalizar. Tente novamente.</string>
 </resources>

@@ -60,6 +60,7 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.pdfbox.android)
     implementation(libs.play.services.ads)
+    implementation(libs.play.services.mlkit.document.scanner)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
