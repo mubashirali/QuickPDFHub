@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuickPDF Hub</string>
+
+    <!-- Tool names and labels -->
+    <string name="tool_merge_label">Fusionner PDF</string>
+    <string name="tool_split_label">Diviser PDF</string>
+    <string name="tool_compress_label">Compresser PDF</string>
+    <string name="tool_pdf_to_jpg_label">PDF → JPG</string>
+    <string name="tool_jpg_to_pdf_label">JPG → PDF</string>
+    <string name="tool_reorder_label">Réorganiser les pages</string>
+    <string name="tool_delete_label">Supprimer des pages</string>
+    <string name="tool_docx_to_pdf_label">DOCX → PDF</string>
+    <string name="tool_pdf_to_docx_label">PDF → DOCX</string>
+
+    <!-- Tool subtitles -->
+    <string name="tool_merge_subtitle">Fusionnez plusieurs PDF</string>
+    <string name="tool_split_subtitle">Divisez un seul PDF</string>
+    <string name="tool_compress_subtitle">Réduisez la taille tout en gardant la qualité</string>
+    <string name="tool_pdf_to_jpg_subtitle">Exportez chaque page en image nette</string>
+    <string name="tool_jpg_to_pdf_subtitle">Combinez des images en un PDF propre</string>
+    <string name="tool_reorder_subtitle">Faites glisser les pages pour les réorganiser</string>
+    <string name="tool_delete_subtitle">Supprimez les pages indésirables</string>
+    <string name="tool_docx_to_pdf_subtitle">Convertissez un document Word en PDF</string>
+    <string name="tool_pdf_to_docx_subtitle">Extrayez le contenu du PDF vers Word</string>
+
+    <!-- Tool CTA labels -->
+    <string name="tool_merge_cta">Choisir des PDF</string>
+    <string name="tool_split_cta">Choisir un PDF</string>
+    <string name="tool_compress_cta">Choisir un PDF</string>
+    <string name="tool_pdf_to_jpg_cta">Choisir un PDF</string>
+    <string name="tool_jpg_to_pdf_cta">Choisir des images</string>
+    <string name="tool_reorder_cta">Choisir un PDF</string>
+    <string name="tool_delete_cta">Choisir un PDF</string>
+    <string name="tool_docx_to_pdf_cta">Choisir un DOCX</string>
+    <string name="tool_pdf_to_docx_cta">Choisir un PDF</string>
+
+    <!-- Home screen -->
+    <string name="home_title">QuickPDF Hub</string>
+    <string name="home_more_tools">Plus d\'outils</string>
+    <string name="home_recent_files">Fichiers récents</string>
+    <string name="home_view_all">Tout afficher</string>
+    <string name="home_no_recent_files">Aucun fichier récent</string>
+    <string name="home_no_recent_files_description">Choisissez un outil ci-dessus pour commencer.</string>
+    <string name="home_processed_on_device">Traité sur votre appareil</string>
+
+    <!-- Tool Entry screen -->
+    <string name="tool_entry_select_files">Sélectionner des fichiers</string>
+    <string name="tool_entry_recent_files">Fichiers récents</string>
+    <string name="tool_entry_no_recent_files">Aucun fichier récent.</string>
+    <string name="tool_entry_merge_error">La fusion nécessite au moins 2 fichiers PDF.</string>
+
+    <!-- Processing screen -->
+    <string name="processing_title">Traitement de votre PDF…</string>
+    <string name="processing_subtitle">Cela reste sur votre appareil.</string>
+    <string name="processing_cancel">Annuler</string>
+
+    <!-- Result screen -->
+    <string name="result_title_images_ready">Images prêtes</string>
+    <string name="result_title_pdf_split">PDF divisé</string>
+    <string name="result_title_pdf_ready">PDF prêt</string>
+    <string name="result_subtitle_images">%d page%s exportées en JPEG</string>
+    <string name="result_subtitle_split">Divisé en %d parties</string>
+    <string name="result_label_pages">Pages</string>
+    <string name="result_label_total_size">Taille totale</string>
+    <string name="result_label_before">Avant</string>
+    <string name="result_label_after">Après</string>
+    <string name="result_button_open">Ouvrir</string>
+    <string name="result_button_do_another">Faire une autre action</string>
+    <string name="result_save_multiple_images">%d images enregistrées dans la galerie</string>
+    <string name="result_save_single_image">Image enregistrée dans la galerie</string>
+    <string name="result_save_pdf">Enregistré dans Téléchargements</string>
+    <string name="result_save_failed">Échec de l\'enregistrement : %s</string>
+    <string name="result_no_app_found">Aucune application trouvée pour ouvrir ce fichier.</string>
+
+    <!-- Error screen -->
+    <string name="error_title_default">Impossible d\'ouvrir ce fichier</string>
+    <string name="error_body_default">Il est peut-être corrompu ou dans un format non pris en charge.</string>
+    <string name="error_try_again">Réessayer</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_dark_mode">Mode sombre</string>
+    <string name="settings_clear_cache">Vider le cache</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_privacy_policy">Politique de confidentialité</string>
+    <string name="settings_rate_app">Noter l\'application</string>
+    <string name="settings_clear_cache_dialog_title">Vider le cache</string>
+    <string name="settings_clear_cache_dialog_message">Cela supprimera tous les fichiers temporaires créés par QuickPDF. Cette action est irréversible.</string>
+    <string name="settings_clear_cache_dialog_clear">Vider</string>
+    <string name="settings_clear_cache_dialog_cancel">Annuler</string>
+    <string name="settings_about_dialog_title">QuickPDF Hub</string>
+    <string name="settings_about_dialog_version">Version %s</string>
+    <string name="settings_about_dialog_message">Toutes les opérations PDF s\'exécutent entièrement sur votre appareil. Aucun fichier n\'est envoyé à un serveur.</string>
+    <string name="settings_about_dialog_ok">OK</string>
+    <string name="settings_cache_cleared">Cache vidé</string>
+    <string name="settings_cache_clear_failed">Impossible de vider le cache</string>
+    <string name="settings_no_browser_found">Aucun navigateur trouvé</string>
+
+    <!-- Recent Files screen -->
+    <string name="recent_files_title">Fichiers récents</string>
+    <string name="recent_files_search_placeholder">Rechercher des fichiers…</string>
+    <string name="recent_files_close_search">Fermer la recherche</string>
+    <string name="recent_files_not_found">Aucun fichier trouvé</string>
+
+    <!-- Compress Options screen -->
+    <string name="compress_options_title">Compresser PDF</string>
+    <string name="compress_options_label">Qualité de compression</string>
+    <string name="compress_options_description">Choisissez le niveau de compression de votre PDF. Une qualité plus basse donne un fichier plus petit.</string>
+    <string name="compress_options_low">Compression faible</string>
+    <string name="compress_options_low_description">Qualité préservée, fichier plus volumineux</string>
+    <string name="compress_options_medium">Compression moyenne</string>
+    <string name="compress_options_medium_description">Qualité et taille équilibrées</string>
+    <string name="compress_options_high">Compression élevée</string>
+    <string name="compress_options_high_description">Fichier le plus petit, qualité réduite</string>
+    <string name="compress_options_continue">Continuer</string>
+
+    <!-- Page Thumbnail screen -->
+    <string name="page_thumbnail_split_hint">Touchez une page pour diviser après elle</string>
+    <string name="page_thumbnail_delete_hint">Touchez des pages pour les marquer à supprimer</string>
+    <string name="page_thumbnail_reorder_hint">Utilisez les flèches pour réorganiser les pages</string>
+    <string name="page_thumbnail_split_button">Diviser après la page %d</string>
+    <string name="page_thumbnail_delete_button">Supprimer %d page%s</string>
+    <string name="page_thumbnail_reorder_button">Appliquer le nouvel ordre</string>
+    <string name="page_thumbnail_process_button">Traiter</string>
+    <string name="page_thumbnail_split_divider">✂  Diviser après la page %d</string>
+    <string name="page_thumbnail_split_here">Diviser ici</string>
+    <string name="page_thumbnail_page_num">Page %d</string>
+    <string name="page_thumbnail_position">Position %d</string>
+    <string name="page_thumbnail_move_up">Monter</string>
+    <string name="page_thumbnail_move_down">Descendre</string>
+    <string name="page_thumbnail_content_description">Page %d</string>
+
+    <!-- Permission Rationale screen -->
+    <string name="permission_rationale_title">Autoriser l\'accès aux fichiers</string>
+    <string name="permission_rationale_description">QuickPDF a besoin d\'une autorisation pour vous permettre de choisir, enregistrer et partager des PDF. Le traitement reste sur l\'appareil.</string>
+    <string name="permission_rationale_continue">Continuer</string>
+
+    <!-- Upgrade screen -->
+    <string name="upgrade_title">QuickPDF Pro</string>
+    <string name="upgrade_subtitle">Traitement par lots, sans publicité, sans limite de taille.</string>
+    <string name="upgrade_feature_label">Fonctionnalité</string>
+    <string name="upgrade_feature_free">Gratuit</string>
+    <string name="upgrade_feature_pro">Pro</string>
+    <string name="upgrade_feature_ads">Publicités supprimées</string>
+    <string name="upgrade_feature_ads_free">Limité</string>
+    <string name="upgrade_feature_batch">Traitement par lots</string>
+    <string name="upgrade_feature_size_cap">Aucune limite de taille</string>
+    <string name="upgrade_feature_priority">Outils prioritaires</string>
+    <string name="upgrade_included">Inclus</string>
+    <string name="upgrade_subscribe">$19.99 / an</string>
+
+    <!-- Splash screen -->
+    <string name="splash_title">QuickPDF Hub</string>
+    <string name="splash_subtitle">Outils PDF prêts instantanément</string>
+
+    <!-- Top Bar -->
+    <string name="topbar_back">Retour</string>
+    <string name="topbar_search">Rechercher</string>
+    <string name="topbar_settings">Paramètres</string>
+
+    <!-- Result Screen Icons -->
+    <string name="result_icon_share">Partager</string>
+    <string name="result_icon_save">Enregistrer</string>
+
+    <!-- Scan -->
+    <string name="tool_scan_label">Numériser</string>
+    <string name="tool_scan_subtitle">Capturez des documents avec l\'appareil photo</string>
+    <string name="scan_dialog_title">Numériser un document</string>
+    <string name="scan_dialog_message">Enregistrer la numérisation en :</string>
+    <string name="scan_format_pdf">PDF</string>
+    <string name="scan_format_images">Images</string>
+    <string name="scan_cancel">Annuler</string>
+    <string name="scan_failed">Échec de la numérisation. Veuillez réessayer.</string>
+</resources>
