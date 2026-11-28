@@ -1,0 +1,24 @@
+<en-GB>
+New: scan documents with your camera and save them as a PDF or as images. Includes automatic edge detection, cropping and multi-page scanning.
+Also added: German and French language support, and a new name, Quick PDF Scanner.
+</en-GB>
+<ar>
+جديد: امسح المستندات ضوئيًا بالكاميرا واحفظها بصيغة PDF أو كصور. يشمل الكشف التلقائي عن الحواف والقص ومسح عدة صفحات.
+كما أضفنا دعم اللغتين الألمانية والفرنسية، واسمًا جديدًا للتطبيق: Quick PDF Scanner.
+</ar>
+<es-ES>
+Novedades: escanea documentos con la cámara y guárdalos como PDF o como imágenes. Incluye detección automática de bordes, recorte y escaneo de varias páginas.
+Además, añadimos compatibilidad con alemán y francés, y un nuevo nombre: Quick PDF Scanner.
+</es-ES>
+<pt-BR>
+Novidades: digitalize documentos com a câmera e salve como PDF ou como imagens. Inclui detecção automática de bordas, recorte e digitalização de várias páginas.
+Também adicionamos suporte a alemão e francês, e um novo nome: Quick PDF Scanner.
+</pt-BR>
+<de-DE>
+Neu: Scanne Dokumente mit der Kamera und speichere sie als PDF oder als Bilder. Mit automatischer Kantenerkennung, Zuschneiden und Mehrseiten-Scan.
+Außerdem: Unterstützung für Deutsch und Französisch sowie ein neuer Name, Quick PDF Scanner.
+</de-DE>
+<fr-FR>
+Nouveau : numérisez des documents avec l'appareil photo et enregistrez-les en PDF ou en images. Détection automatique des bords, recadrage et numérisation de plusieurs pages inclus.
+Nous ajoutons aussi l'allemand et le français, ainsi qu'un nouveau nom : Quick PDF Scanner.
+</fr-FR>

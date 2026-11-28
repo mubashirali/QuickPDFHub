@@ -23,7 +23,7 @@ import com.mobiapps.quickpdfhub.ui.theme.BrandTeal
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QuickPdfTopBar(
-    title: String = "QuickPDF Hub",
+    title: String = "Quick PDF Scanner",
     onBackClick: (() -> Unit)? = null,
     onSearchClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},

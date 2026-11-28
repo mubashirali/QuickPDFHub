@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">QuickPDF Hub</string>
+    <string name="app_name">Quick PDF Scanner</string>
 
     <!-- Tool names and labels -->
     <string name="tool_merge_label">Fusionner PDF</string>
@@ -36,7 +36,7 @@
     <string name="tool_pdf_to_docx_cta">Choisir un PDF</string>
 
     <!-- Home screen -->
-    <string name="home_title">QuickPDF Hub</string>
+    <string name="home_title">Quick PDF: Scanner &amp; Tools</string>
     <string name="home_more_tools">Plus d\'outils</string>
     <string name="home_recent_files">Fichiers récents</string>
     <string name="home_view_all">Tout afficher</string>
@@ -86,10 +86,10 @@
     <string name="settings_privacy_policy">Politique de confidentialité</string>
     <string name="settings_rate_app">Noter l\'application</string>
     <string name="settings_clear_cache_dialog_title">Vider le cache</string>
-    <string name="settings_clear_cache_dialog_message">Cela supprimera tous les fichiers temporaires créés par QuickPDF. Cette action est irréversible.</string>
+    <string name="settings_clear_cache_dialog_message">Cela supprimera tous les fichiers temporaires créés par Quick PDF. Cette action est irréversible.</string>
     <string name="settings_clear_cache_dialog_clear">Vider</string>
     <string name="settings_clear_cache_dialog_cancel">Annuler</string>
-    <string name="settings_about_dialog_title">QuickPDF Hub</string>
+    <string name="settings_about_dialog_title">Quick PDF: Scanner &amp; Tools</string>
     <string name="settings_about_dialog_version">Version %s</string>
     <string name="settings_about_dialog_message">Toutes les opérations PDF s\'exécutent entièrement sur votre appareil. Aucun fichier n\'est envoyé à un serveur.</string>
     <string name="settings_about_dialog_ok">OK</string>
@@ -133,11 +133,11 @@
 
     <!-- Permission Rationale screen -->
     <string name="permission_rationale_title">Autoriser l\'accès aux fichiers</string>
-    <string name="permission_rationale_description">QuickPDF a besoin d\'une autorisation pour vous permettre de choisir, enregistrer et partager des PDF. Le traitement reste sur l\'appareil.</string>
+    <string name="permission_rationale_description">Quick PDF a besoin d\'une autorisation pour vous permettre de choisir, enregistrer et partager des PDF. Le traitement reste sur l\'appareil.</string>
     <string name="permission_rationale_continue">Continuer</string>
 
     <!-- Upgrade screen -->
-    <string name="upgrade_title">QuickPDF Pro</string>
+    <string name="upgrade_title">Quick PDF Pro</string>
     <string name="upgrade_subtitle">Traitement par lots, sans publicité, sans limite de taille.</string>
     <string name="upgrade_feature_label">Fonctionnalité</string>
     <string name="upgrade_feature_free">Gratuit</string>
@@ -151,7 +151,7 @@
     <string name="upgrade_subscribe">$19.99 / an</string>
 
     <!-- Splash screen -->
-    <string name="splash_title">QuickPDF Hub</string>
+    <string name="splash_title">Quick PDF: Scanner &amp; Tools</string>
     <string name="splash_subtitle">Outils PDF prêts instantanément</string>
 
     <!-- Top Bar -->

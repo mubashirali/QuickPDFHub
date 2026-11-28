@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">QuickPDF Hub</string>
+    <string name="app_name">Quick PDF Scanner</string>
 
     <!-- Tool names and labels -->
     <string name="tool_merge_label">Merge PDF</string>
@@ -35,7 +35,7 @@
     <string name="tool_pdf_to_docx_cta">Choose PDF</string>
 
     <!-- Home screen -->
-    <string name="home_title">QuickPDF Hub</string>
+    <string name="home_title">Quick PDF: Scanner &amp; Tools</string>
     <string name="home_more_tools">More tools</string>
     <string name="home_recent_files">Recent files</string>
     <string name="home_view_all">View all</string>
@@ -85,10 +85,10 @@
     <string name="settings_privacy_policy">Privacy Policy</string>
     <string name="settings_rate_app">Rate this app</string>
     <string name="settings_clear_cache_dialog_title">Clear cache</string>
-    <string name="settings_clear_cache_dialog_message">This will delete all temporary files created by QuickPDF. This cannot be undone.</string>
+    <string name="settings_clear_cache_dialog_message">This will delete all temporary files created by Quick PDF. This cannot be undone.</string>
     <string name="settings_clear_cache_dialog_clear">Clear</string>
     <string name="settings_clear_cache_dialog_cancel">Cancel</string>
-    <string name="settings_about_dialog_title">QuickPDF Hub</string>
+    <string name="settings_about_dialog_title">Quick PDF: Scanner &amp; Tools</string>
     <string name="settings_about_dialog_version">Version %s</string>
     <string name="settings_about_dialog_message">All PDF operations run entirely on your device. No files are uploaded to any server.</string>
     <string name="settings_about_dialog_ok">OK</string>
@@ -132,11 +132,11 @@
 
     <!-- Permission Rationale screen -->
     <string name="permission_rationale_title">Allow file access</string>
-    <string name="permission_rationale_description">QuickPDF needs permission to let you choose, save, and share PDFs. Processing stays on-device.</string>
+    <string name="permission_rationale_description">Quick PDF needs permission to let you choose, save, and share PDFs. Processing stays on-device.</string>
     <string name="permission_rationale_continue">Continue</string>
 
     <!-- Upgrade screen -->
-    <string name="upgrade_title">QuickPDF Pro</string>
+    <string name="upgrade_title">Quick PDF Pro</string>
     <string name="upgrade_subtitle">Batch power, no ads, no file-size cap.</string>
     <string name="upgrade_feature_label">Feature</string>
     <string name="upgrade_feature_free">Free</string>
@@ -150,7 +150,7 @@
     <string name="upgrade_subscribe">$19.99 / year</string>
 
     <!-- Splash screen -->
-    <string name="splash_title">QuickPDF Hub</string>
+    <string name="splash_title">Quick PDF: Scanner &amp; Tools</string>
     <string name="splash_subtitle">PDF tools ready instantly</string>
 
     <!-- Top Bar -->
